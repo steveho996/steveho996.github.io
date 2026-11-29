@@ -442,3 +442,8 @@ body:has(main.mkt-page) { --ink: #120a10; --ink-2: #1d1019; --ink-3: #2b1825; --
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 @media (max-width: 680px) { .hero, .page-head { margin-top: 0; padding-top: 32px; } }
+.video { margin: 22px 0 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+.video a { display: block; position: relative; }
+.video img { width: 100%; transition: opacity .3s; }
+.video a:hover img { opacity: .85; }
+.video figcaption { background: var(--ink-2); padding: 12px 14px; font-size: 13px; color: var(--mute); border-top: 1px solid var(--line); }
