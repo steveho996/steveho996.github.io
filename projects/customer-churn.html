@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Customer churn analysis · Duc Ho</title>
+<meta name="description" content="Why ecommerce customers leave, who is at risk, and where the retention budget pays back most.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/duc-ho.webp">
+</head>
+<body>
+<header class="nav" id="nav"><div class="wrap"><div class="nav-pill"><a class="brand" href="../index.html"><span class="mono" aria-hidden="true">DH</span><span>Duc Ho</span></a><nav aria-label="Main"><ul><li><a class="nl" href="../index.html">Home</a></li><li><a class="nl" href="../work.html" aria-current="page">Case studies</a></li><li><a class="nl" href="../about.html">About</a></li><li><a class="nl" href="../marketing.html">Marketing</a></li><li><a class="nl" href="../index.html#contact">Contact</a></li></ul></nav></div></div></header>
+<main id="top" class="data">
+
+<section class="page-head"><div class="wrap">
+  <div class="crumbs"><a class="label" href="../index.html">Home</a><span class="label">/</span><a class="label" href="../work.html">Case studies</a><span class="label">/</span><span class="label">PostgreSQL · Python</span></div>
+  <h1>Customer churn analysis</h1>
+  <p class="lede">An end-to-end churn analysis for an ecommerce business. 21 business questions answered in PostgreSQL, from basic churn rates to cohort retention and revenue at risk, ending in concrete retention recommendations.</p>
+</div></section>
+<div class="wrap"><figure class="cover"><img src="../assets/img/cover-churn.webp" alt="Cover image for Customer churn analysis" loading="lazy"></figure><div class="meta"><div><span class="label">Role</span><p>Data analyst: cleaning, analysis, recommendations</p></div><div><span class="label">Stack</span><p>Python, PostgreSQL, pgAdmin 4, VS Code, GitHub</p></div><div><span class="label">Data</span><p>Kaggle. 50,000 customers, 25 features, 8 countries</p></div><div><span class="label">Links</span><p><a href="https://github.com/steveho996/SQL-Python-Customer-Churn-Analysis" target="_blank" rel="noopener">GitHub repo ↗</a></p></div></div></div>
+<div class="wrap"><div class="stats"><div class="stat"><b>~29%</b><span>overall churn rate</span></div><div class="stat"><b>48.4%</b><span>churn among customers under 25</span></div><div class="stat"><b>$20.6M</b><span>historical revenue from churned customers</span></div><div class="stat"><b>$9.9M</b><span>revenue at risk in the top 10% risk group</span></div></div><div class="cs"><span class="label">Goal</span><div><h2>Where should the retention budget go?</h2><p>Help an ecommerce company understand why customers churn, which customers are at risk and where to focus retention spending. The dataset covers 50,000 customers on a global ecommerce and subscription platform with behavioral, demographic and transaction data.</p><h3>Cleaning</h3><p>The raw data had 49,081 missing values plus outliers and invalid entries. I cleaned it in Python and produced a cleaning report before any analysis.</p><h3>SQL toolkit</h3><ul class="dots"><li>Window functions and CTEs</li><li>Cohort analysis by signup quarter</li><li>Percentiles and risk scoring</li></ul></div></div><div class="cs"><span class="label">Q1–Q7</span><div><h2>Basics, segments and spend</h2><ul class="dots"><li>Overall churn is about 29%, and average tenure is about 3 years for both active and churned customers.</li><li>98.7% of churn happens after 90 days; none in the first 30 days.</li><li>Customers under 25 churn at 48.4%. Customers using 5 payment methods churn at 30.3%.</li><li>Low-spend and very high-spend customers both churn at about 35%.</li></ul><p class="takeaway">Churn is a mid to long-term lifecycle problem, not an onboarding failure.</p></div></div><div class="cs"><span class="label">Q8–Q14</span><div><h2>Behavior drives churn, not signup timing</h2><p>Retained customers log in 3.5 more times, stay 5 minutes longer per session and view 1.8 more pages. Churned customers abandon 10% more carts and make 1.7 more service calls.</p><h3>Early warning signals (40–55% churn)</h3><ul class="dots"><li>Cart abandonment above 70%</li><li>No purchase for more than 90 days</li><li>4 or more service calls</li><li>Login frequency in the bottom 20%</li></ul><p>Quarterly cohorts all retain similarly: 96%, then 89%, then 83% across years 1 to 3.</p><p class="takeaway">Acquisition timing does not drive retention. Behavior does.</p></div></div><div class="cs"><span class="label">Q15–Q21</span><div><h2>Revenue risk and a monthly watchlist</h2><p>The top 10% highest-risk customers churn at 49.6%, average $1,664 in lifetime value and hold $9.9M of revenue at risk. The highest-LTV quartile gives the best return: $2,691 saved per prevented churn.</p><figure class="chart"><div class="chart-title"><b>Correlation with churn: the 5 KPIs to track monthly</b><span class="label">Pearson r</span></div><div class="bars"><div class="dbar"><span>Service calls</span><span class="neg"></span><span class="pos"><span class="fill" style="width:96.7%"></span></span><span class="val">+0.29</span></div><div class="dbar"><span>Cart abandonment</span><span class="neg"></span><span class="pos"><span class="fill" style="width:93.3%"></span></span><span class="val">+0.28</span></div><div class="dbar"><span>Pages per session</span><span class="neg"><span class="fill" style="width:73.3%"></span></span><span class="pos"></span><span class="val">-0.22</span></div><div class="dbar"><span>Session duration</span><span class="neg"><span class="fill" style="width:73.3%"></span></span><span class="pos"></span><span class="val">-0.22</span></div><div class="dbar"><span>Email open rate</span><span class="neg"><span class="fill" style="width:73.3%"></span></span><span class="pos"></span><span class="val">-0.22</span></div></div><figcaption class="legend"><span><i style="background:var(--accent)"></i>Rises with churn</span><span><i style="background:var(--mute)"></i>Falls with churn</span></figcaption></figure></div></div><div class="cs"><span class="label">Recommendations</span><div><h2>Retention plays with expected return</h2><ul class="dots"><li><b>Target young, high-risk segments</b> with a student retention plan and gamified rewards. Expected: +12% retention, about $450K.</li><li><b>Win back lapsed high-LTV customers</b> with a come-back bonus, email and a 48-hour SMS flash sale for customers inactive over 90 days. Expected: about $320K.</li><li><b>Monitor monthly</b> with thresholds on the five KPIs above.</li></ul><h3>Next steps</h3><ul class="dots"><li>Logistic regression churn model</li><li>Power BI churn dashboard</li><li>A/B tests for retention campaigns</li></ul></div></div>
+  <div class="cs"><span class="label">Source</span><div><p>The full write-up, with screenshots and files, is on <a href="https://stump-saffron-fdf.notion.site/Customer-Churn-Analysis-c21b16418ab283e5ba520140a3b81e20" target="_blank" rel="noopener">my Notion case study ↗</a>.</p></div></div>
+</div>
+<div class="wrap"><nav class="next" aria-label="More case studies">
+  <a href="gaming-engagement.html"><span class="label">← Previous</span><span class="t">Predicting online gaming behavior</span></a>
+  <a href="logistics-operations.html"><span class="label">Next →</span><span class="t">Logistics operation analysis</span></a>
+</nav></div>
+
+<section class="block contact" id="contact">
+  <div class="wrap"><div class="contact-card">
+    <span class="aura" aria-hidden="true"></span>
+    <span class="label">Contact · Helsinki, EET</span>
+    <h2>Got data that needs a <em>story?</em></h2>
+    <div class="contact-grid">
+      <div>
+        <span class="label">Email</span>
+        <p id="email-text">holuongduc@gmail.com</p>
+        <button type="button" class="copy" id="copy-email" data-copy="holuongduc@gmail.com">Copy email</button>
+      </div>
+      <div>
+        <span class="label">Phone · Location</span>
+        <p>+358 44 246 0896</p>
+        <p>Helsinki, Finland</p>
+      </div>
+      <div>
+        <span class="label">Elsewhere</span>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/steve-ho-/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/steveho996" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.instagram.com/hld_steve/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+<footer><div class="wrap"><div class="wordmark" aria-hidden="true">Duc Ho</div><div class="foot-row"><span class="label">© 2026 Duc Ho · Data analyst, Helsinki</span><a class="label" href="#top">Back to top ↑</a></div></div></footer>
+<script>
+(function () {
+  var b = document.getElementById('copy-email');
+  if (!b) return;
+  b.addEventListener('click', function () {
+    var t = b.getAttribute('data-copy');
+    var ok = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy email'; }, 1600); };
+    var fb = function () { var r = document.createRange(); r.selectNodeContents(document.getElementById('email-text')); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fb); else fb();
+  });
+})();
+(function () {
+  var nav = document.getElementById('nav');
+  var onS = function () { if (nav) nav.classList.toggle('scrolled', window.scrollY > 24); };
+  window.addEventListener('scroll', onS, { passive: true }); onS();
+  document.querySelectorAll('.case, .mcard, .contact-card').forEach(function (el) {
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+  var c = document.getElementById('field');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), pts = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#7aaeff'; }
+  function seed() {
+    var r = c.getBoundingClientRect(); W = r.width; H = r.height;
+    c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pts = []; var n = Math.round(Math.min(220, W / 6));
+    for (var i = 0; i < n; i++) pts.push({ x: Math.random(), j: (Math.random() - .5), s: Math.random() * 1.6 + .6, k: Math.random() < .18 });
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    var a = css('--data'), b = css('--mkt'), g = css('--line');
+    ctx.strokeStyle = g; ctx.lineWidth = 1; ctx.globalAlpha = .5;
+    for (var x = 0; x < W; x += 64) { ctx.beginPath(); ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); ctx.stroke(); }
+    for (var y = 0; y < H; y += 64) { ctx.beginPath(); ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5); ctx.stroke(); }
+    var f = function (u) { return H * (.78 - .42 * u) + Math.sin(u * 6 + t / 2600) * H * .05; };
+    ctx.globalAlpha = .55; ctx.strokeStyle = a; ctx.lineWidth = 1.5; ctx.setLineDash([4, 6]); ctx.beginPath();
+    for (var u = 0; u <= 1.001; u += .01) { var px = u * W, py = f(u); u ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+    ctx.stroke(); ctx.setLineDash([]);
+    pts.forEach(function (p, i) {
+      var px = p.x * W, py = f(p.x) + p.j * H * .32 + Math.sin(t / 1800 + i) * 3;
+      ctx.globalAlpha = p.k ? .9 : .35; ctx.fillStyle = p.k ? b : a;
+      ctx.beginPath(); ctx.arc(px, py, p.k ? p.s + 1.2 : p.s, 0, 6.283); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+  }
+  seed(); draw(0);
+  window.addEventListener('resize', function () { seed(); draw(performance.now()); });
+  if (!still) { var loop = function (t) { draw(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+})();
+</script>
+</body>
+</html>

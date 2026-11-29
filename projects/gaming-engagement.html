@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Predicting online gaming behavior · Duc Ho</title>
+<meta name="description" content="Which player behaviors go with high engagement, and how a game team could test retention ideas from that.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/duc-ho.webp">
+</head>
+<body>
+<header class="nav" id="nav"><div class="wrap"><div class="nav-pill"><a class="brand" href="../index.html"><span class="mono" aria-hidden="true">DH</span><span>Duc Ho</span></a><nav aria-label="Main"><ul><li><a class="nl" href="../index.html">Home</a></li><li><a class="nl" href="../work.html" aria-current="page">Case studies</a></li><li><a class="nl" href="../about.html">About</a></li><li><a class="nl" href="../marketing.html">Marketing</a></li><li><a class="nl" href="../index.html#contact">Contact</a></li></ul></nav></div></div></header>
+<main id="top" class="data">
+
+<section class="page-head"><div class="wrap">
+  <div class="crumbs"><a class="label" href="../index.html">Home</a><span class="label">/</span><a class="label" href="../work.html">Case studies</a><span class="label">/</span><span class="label">SQL · Power BI · AI workflow</span></div>
+  <h1>Predicting online gaming behavior</h1>
+  <p class="lede">An end-to-end engagement analysis drawing on my time as a marketing specialist at a gaming start-up. I segment 40,034 players by engagement level and turn the patterns into retention experiments a game team could actually run.</p>
+</div></section>
+<div class="wrap"><figure class="cover"><img src="../assets/img/cover-gaming.webp" alt="Cover image for Predicting online gaming behavior" loading="lazy"></figure><div class="meta"><div><span class="label">Role</span><p>Data analyst</p></div><div><span class="label">Stack</span><p>Neon PostgreSQL, SQL, Python, Power BI, Perplexity</p></div><div><span class="label">Data</span><p>Kaggle, CC BY 4.0. 40,034 player snapshots, 13 fields</p></div><div><span class="label">Links</span><p><a href="https://github.com/steveho996/Predict-Online-Gaming-Behavior-" target="_blank" rel="noopener">GitHub repo ↗</a></p></div></div></div>
+<div class="wrap"><div class="stats"><div class="stat"><b>40,034</b><span>players reconciled row for row</span></div><div class="stat"><b>11</b><span>read-only SQL queries</span></div><div class="stat"><b>0</b><span>errors in Power BI validation</span></div><div class="stat"><b>309</b><span>high-value proxy players</span></div></div><div class="cs"><span class="label">Question</span><div><h2>Which player behaviors go with high engagement?</h2><p>The goal is to find the player segments and behavior patterns most associated with High, Medium and Low engagement, then use those patterns to propose retention interventions that can be tested.</p><p class="takeaway">Engagement labels are treated as associations, not causes. The data is a snapshot, so it cannot measure real D1/D7/D30 retention or churn.</p></div></div><div class="cs"><span class="label">Workflow</span><div><h2>From raw CSV to business report</h2><ol class="steps"><li><span><b>Scope.</b> An AI-drafted project brief fixed the business questions, claim boundaries and milestones before any code was written.</span></li><li><span><b>Load and validate.</b> A single-transaction PostgreSQL pipeline on Neon: staging table, five lookup tables, two core tables and one analysis view. <code>EXCEPT ALL</code> checks abort on any mismatch.</span></li><li><span><b>Analyze.</b> 11 independently runnable queries: demographics, sessions, purchases, genre and difficulty with <code>GROUPING SETS</code>, and rule-based audience segments.</span></li><li><span><b>Dashboard.</b> Python generated an editable Power BI project with 6 KPI cards, 5 slicers and 6 analysis panels, then checked it against all 11 SQL outputs.</span></li><li><span><b>Report.</b> Validated results turned into a stakeholder report with decision recommendations.</span></li></ol></div></div><div class="cs"><span class="label">Findings</span><div><h2>Frequency and session length separate the groups</h2><figure class="chart"><div class="chart-title"><b>Mean weekly sessions by engagement level</b><span class="label">sessions / week</span></div><div class="bars"><div class="bar"><span>Low</span><span class="track"><span class="fill" style="width:31.8%"></span></span><span class="val">4.53</span></div><div class="bar"><span>Medium</span><span class="track"><span class="fill" style="width:67.0%"></span></span><span class="val">9.55</span></div><div class="bar"><span>High</span><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="val">14.25</span></div></div></figure><figure class="chart"><div class="chart-title"><b>Mean session duration by engagement level</b><span class="label">minutes</span></div><div class="bars"><div class="bar"><span>Low</span><span class="track"><span class="fill" style="width:50.7%"></span></span><span class="val">66.88</span></div><div class="bar"><span>Medium</span><span class="track"><span class="fill" style="width:68.1%"></span></span><span class="val">89.86</span></div><div class="bar"><span>High</span><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="val">131.92</span></div></div></figure><div class="tbl-wrap"><table><thead><tr><th>Engagement</th><th class="n">Players</th><th class="n">Share</th><th class="n">Weekly sessions</th><th class="n">Session (min)</th><th class="n">Playtime (hrs)</th><th class="n">Purchase rate</th></tr></thead><tbody><tr><td>Low</td><td class="n">10,324</td><td class="n">25.79%</td><td class="n">4.53</td><td class="n">66.88</td><td class="n">12.10</td><td class="n">19.73%</td></tr><tr><td>Medium</td><td class="n">19,374</td><td class="n">48.39%</td><td class="n">9.55</td><td class="n">89.86</td><td class="n">11.96</td><td class="n">19.98%</td></tr><tr><td>High</td><td class="n">10,336</td><td class="n">25.82%</td><td class="n">14.25</td><td class="n">131.92</td><td class="n">12.07</td><td class="n">20.65%</td></tr></tbody></table></div><p class="takeaway">Session frequency (14.25 vs 4.53 a week) and duration (132 vs 67 minutes) separate the engagement classes far more clearly than recorded playtime (about 12 hours for every group) or demographics.</p></div></div><div class="cs"><span class="label">Audiences</span><div><h2>Candidate segments built into the model</h2><div class="tbl-wrap"><table><thead><tr><th>Segment</th><th>Rule</th><th class="n">Players</th></tr></thead><tbody><tr><td>Retention priority 1</td><td>Low engagement, ≤4 weekly sessions, purchaser</td><td class="n">1,312</td></tr><tr><td>Retention priority 2</td><td>Low engagement, ≤4 weekly sessions, non-purchaser</td><td class="n">5,326</td></tr><tr><td>Retention priority 3</td><td>Low engagement, more than 4 weekly sessions</td><td class="n">3,686</td></tr><tr><td>High-value engaged proxy</td><td>High engagement, purchaser, top-quartile playtime, ≥14 weekly sessions</td><td class="n">309</td></tr></tbody></table></div><p>869 under-18 records among the Low-engagement candidates are flagged for safeguarding review before any campaign activation.</p></div></div><div class="cs"><span class="label">Recommendations</span><div><h2>What I'd tell the game team</h2><ul class="dots"><li>Investigate low-frequency players and frequent-but-Low players before intervening; they have different problems.</li><li>Run randomized pilots with guardrails set in advance, rather than rolling changes out to everyone.</li><li>Avoid demographic targeting: high-engagement rates sit within 25.5% to 27.4% across groups.</li><li>Collect dated telemetry before estimating real retention or revenue.</li></ul><h3>Next milestone</h3><p>Python EDA and a multiclass classifier (baseline, logistic regression, random forest), scored on macro-F1 with a stratified 20% hold-out.</p></div></div><div class="cs"><span class="label">Screenshots</span><div><h2>From the project</h2><div class="gallery one"><figure><img src="../assets/img/gaming-powerbi.webp" alt="Power BI executive page generated from the 11 SQL result sets" loading="lazy"><figcaption>Power BI executive page generated from the 11 SQL result sets</figcaption></figure></div></div></div>
+  <div class="cs"><span class="label">Source</span><div><p>The full write-up, with screenshots and files, is on <a href="https://stump-saffron-fdf.notion.site/Predict-Online-Gaming-Behavior-AI-Assisted-Analysis-Report-416b16418ab280028c42c76cb4259515" target="_blank" rel="noopener">my Notion case study ↗</a>.</p></div></div>
+</div>
+<div class="wrap"><nav class="next" aria-label="More case studies">
+  <a href="cv-auto-apply-bot.html"><span class="label">← Previous</span><span class="t">Local CV auto-apply bot</span></a>
+  <a href="customer-churn.html"><span class="label">Next →</span><span class="t">Customer churn analysis</span></a>
+</nav></div>
+
+<section class="block contact" id="contact">
+  <div class="wrap"><div class="contact-card">
+    <span class="aura" aria-hidden="true"></span>
+    <span class="label">Contact · Helsinki, EET</span>
+    <h2>Got data that needs a <em>story?</em></h2>
+    <div class="contact-grid">
+      <div>
+        <span class="label">Email</span>
+        <p id="email-text">holuongduc@gmail.com</p>
+        <button type="button" class="copy" id="copy-email" data-copy="holuongduc@gmail.com">Copy email</button>
+      </div>
+      <div>
+        <span class="label">Phone · Location</span>
+        <p>+358 44 246 0896</p>
+        <p>Helsinki, Finland</p>
+      </div>
+      <div>
+        <span class="label">Elsewhere</span>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/steve-ho-/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/steveho996" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.instagram.com/hld_steve/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+<footer><div class="wrap"><div class="wordmark" aria-hidden="true">Duc Ho</div><div class="foot-row"><span class="label">© 2026 Duc Ho · Data analyst, Helsinki</span><a class="label" href="#top">Back to top ↑</a></div></div></footer>
+<script>
+(function () {
+  var b = document.getElementById('copy-email');
+  if (!b) return;
+  b.addEventListener('click', function () {
+    var t = b.getAttribute('data-copy');
+    var ok = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy email'; }, 1600); };
+    var fb = function () { var r = document.createRange(); r.selectNodeContents(document.getElementById('email-text')); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fb); else fb();
+  });
+})();
+(function () {
+  var nav = document.getElementById('nav');
+  var onS = function () { if (nav) nav.classList.toggle('scrolled', window.scrollY > 24); };
+  window.addEventListener('scroll', onS, { passive: true }); onS();
+  document.querySelectorAll('.case, .mcard, .contact-card').forEach(function (el) {
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+  var c = document.getElementById('field');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), pts = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#7aaeff'; }
+  function seed() {
+    var r = c.getBoundingClientRect(); W = r.width; H = r.height;
+    c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pts = []; var n = Math.round(Math.min(220, W / 6));
+    for (var i = 0; i < n; i++) pts.push({ x: Math.random(), j: (Math.random() - .5), s: Math.random() * 1.6 + .6, k: Math.random() < .18 });
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    var a = css('--data'), b = css('--mkt'), g = css('--line');
+    ctx.strokeStyle = g; ctx.lineWidth = 1; ctx.globalAlpha = .5;
+    for (var x = 0; x < W; x += 64) { ctx.beginPath(); ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); ctx.stroke(); }
+    for (var y = 0; y < H; y += 64) { ctx.beginPath(); ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5); ctx.stroke(); }
+    var f = function (u) { return H * (.78 - .42 * u) + Math.sin(u * 6 + t / 2600) * H * .05; };
+    ctx.globalAlpha = .55; ctx.strokeStyle = a; ctx.lineWidth = 1.5; ctx.setLineDash([4, 6]); ctx.beginPath();
+    for (var u = 0; u <= 1.001; u += .01) { var px = u * W, py = f(u); u ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+    ctx.stroke(); ctx.setLineDash([]);
+    pts.forEach(function (p, i) {
+      var px = p.x * W, py = f(p.x) + p.j * H * .32 + Math.sin(t / 1800 + i) * 3;
+      ctx.globalAlpha = p.k ? .9 : .35; ctx.fillStyle = p.k ? b : a;
+      ctx.beginPath(); ctx.arc(px, py, p.k ? p.s + 1.2 : p.s, 0, 6.283); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+  }
+  seed(); draw(0);
+  window.addEventListener('resize', function () { seed(); draw(performance.now()); });
+  if (!still) { var loop = function (t) { draw(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+})();
+</script>
+</body>
+</html>

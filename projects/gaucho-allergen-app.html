@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gaucho Helsinki allergen app · Duc Ho</title>
+<meta name="description" content="A tool that tells waiters in seconds which dishes they must not serve to a guest with an allergy. Sold to the restaurant.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/duc-ho.webp">
+</head>
+<body>
+<header class="nav" id="nav"><div class="wrap"><div class="nav-pill"><a class="brand" href="../index.html"><span class="mono" aria-hidden="true">DH</span><span>Duc Ho</span></a><nav aria-label="Main"><ul><li><a class="nl" href="../index.html">Home</a></li><li><a class="nl" href="../work.html" aria-current="page">Case studies</a></li><li><a class="nl" href="../about.html">About</a></li><li><a class="nl" href="../marketing.html">Marketing</a></li><li><a class="nl" href="../index.html#contact">Contact</a></li></ul></nav></div></div></header>
+<main id="top" class="data">
+
+<section class="page-head"><div class="wrap">
+  <div class="crumbs"><a class="label" href="../index.html">Home</a><span class="label">/</span><a class="label" href="../work.html">Case studies</a><span class="label">/</span><span class="label">Go · PostgreSQL · Web app · <span>Sold</span></span></div>
+  <h1>Gaucho Helsinki allergen app</h1>
+  <p class="lede">I work part time as a passador at Gaucho Helsinki. When a guest says "I have an allergy" in the middle of a busy service, waiters need an answer fast and chefs need to keep cooking. I built a web app for that, and the restaurant bought it.</p>
+</div></section>
+<div class="wrap"><figure class="cover"><img src="../assets/img/cover-allergen.webp" alt="Cover image for Gaucho Helsinki allergen app" loading="lazy"></figure><div class="meta"><div><span class="label">Role</span><p>Builder: data model, backend, frontend, deployment</p></div><div><span class="label">Stack</span><p>Go, PostgreSQL (Neon), HTML/CSS/JS, Render</p></div><div><span class="label">Period</span><p>26–29 October 2026 · Sold to Gaucho</p></div><div><span class="label">Links</span><p><a href="https://gaucho-allergens.onrender.com/" target="_blank" rel="noopener">Live site ↗</a><br><a href="https://github.com/steveho996/Go-SQL-gaucho-allergens-website" target="_blank" rel="noopener">GitHub repo ↗</a></p></div></div></div>
+<div class="wrap"><div class="stats"><div class="stat"><b>~87</b><span>menu items from the September 2026 menu</span></div><div class="stat"><b>9</b><span>menu sections</span></div><div class="stat"><b>25</b><span>allergen codes</span></div><div class="stat"><b>4</b><span>days from idea to sale</span></div></div><div class="cs"><span class="label">Problem</span><div><h2>A fast, safe answer during service</h2><p>Waiters need to see which items they must not serve to a guest with a given allergy. The chef adds allergen data later. Two roles: Waiter (read only) and Chef (edit, password protected), styled in the restaurant's own colors.</p><p class="takeaway">The core rule: an item the chef has not checked is never shown as safe. It shows as "Ask the kitchen".</p></div></div><div class="cs"><span class="label">Data design</span><div><h2>Two tables and a safety rule</h2><div class="tbl-wrap"><table><thead><tr><th>Decision</th><th>Choice</th><th>Reason</th></tr></thead><tbody><tr><td>Database</td><td>PostgreSQL, 2 tables</td><td>Simple, matches the brief</td></tr><tr><td><code>allergens</code></td><td><code>code</code> primary key, <code>name</code> unique</td><td>Short codes for fast tapping</td></tr><tr><td><code>items</code></td><td>id, name, section, <code>contain</code> (text array), vege</td><td>Allergens stored directly on the item</td></tr><tr><td>Unknown data</td><td><code>contain = NULL</code> means not checked</td><td>Never shown as safe</td></tr><tr><td>Backend</td><td>Go: net/http, pgx, html/template</td><td>Required language</td></tr></tbody></table></div><div class="tbl-wrap"><table><thead><tr><th>Value of contain</th><th>Meaning</th><th>Shown as</th></tr></thead><tbody><tr><td><code>NULL</code></td><td>Chef has not checked the item</td><td>Amber: ask the kitchen</td></tr><tr><td><code>{}</code></td><td>Checked, no allergens</td><td>Green: can serve</td></tr><tr><td><code>{ND,GF}</code></td><td>Contains dairy and gluten</td><td>Red: cannot serve</td></tr></tbody></table></div><p>A database trigger rejects any item with a code that is not in the allergens table, so a typo can't make a dish look safe. A GIN index on <code>contain</code> keeps overlap searches fast.</p></div></div><div class="cs"><span class="label">Build</span><div><h2>How it came together</h2><ol class="steps"><li><span><b>Database.</b> Created the tables, trigger and index; loaded 25 allergen codes; imported every menu item as not checked; marked clearly vegan items.</span></li><li><span><b>API.</b> <code>GET /api/check?a=ND,gluten</code> accepts codes or names and returns cannot serve, can serve and unknown, grouped by section.</span></li><li><span><b>Chef admin.</b> Item list and checkbox edit form behind HTTP basic auth. Secrets come from environment variables.</span></li><li><span><b>Waiter view.</b> Allergen buttons, search and three color-coded lists: red, amber, green.</span></li><li><span><b>Deploy.</b> GitHub to Render (web), Neon in Frankfurt (database), migrated with <code>pg_dump</code> and <code>psql</code>.</span></li></ol></div></div><div class="cs"><span class="label">Lessons</span><div><h2>Problems solved and what's next</h2><ul class="dots"><li>Fixed a Go build error from an empty file, quoting issues in Windows env vars and a reset Neon password.</li><li>Synced allergen codes from local to Neon inside one transaction, then sent affected items back to not checked.</li></ul><h3>Next steps</h3><ul class="dots"><li>Chef verifies allergens for every item</li><li>Add last-verified dates with warnings for old entries</li><li>Move to an always-on paid plan before real service</li><li>The app supports, and never replaces, confirming severe allergies with the kitchen</li></ul></div></div>
+  <div class="cs"><span class="label">Source</span><div><p>The full write-up, with screenshots and files, is on <a href="https://stump-saffron-fdf.notion.site/SOLD-website-app-Gaucho-Helsinki-Allergen-402b16418ab2803c84aad4f7d4dd817b" target="_blank" rel="noopener">my Notion case study ↗</a>.</p></div></div>
+</div>
+<div class="wrap"><nav class="next" aria-label="More case studies">
+  <a href="logistics-operations.html"><span class="label">← Previous</span><span class="t">Logistics operation analysis</span></a>
+  <a href="vanarsdel-dashboard.html"><span class="label">Next →</span><span class="t">VanArsdel sales & marketing dashboard</span></a>
+</nav></div>
+
+<section class="block contact" id="contact">
+  <div class="wrap"><div class="contact-card">
+    <span class="aura" aria-hidden="true"></span>
+    <span class="label">Contact · Helsinki, EET</span>
+    <h2>Got data that needs a <em>story?</em></h2>
+    <div class="contact-grid">
+      <div>
+        <span class="label">Email</span>
+        <p id="email-text">holuongduc@gmail.com</p>
+        <button type="button" class="copy" id="copy-email" data-copy="holuongduc@gmail.com">Copy email</button>
+      </div>
+      <div>
+        <span class="label">Phone · Location</span>
+        <p>+358 44 246 0896</p>
+        <p>Helsinki, Finland</p>
+      </div>
+      <div>
+        <span class="label">Elsewhere</span>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/steve-ho-/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/steveho996" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.instagram.com/hld_steve/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+<footer><div class="wrap"><div class="wordmark" aria-hidden="true">Duc Ho</div><div class="foot-row"><span class="label">© 2026 Duc Ho · Data analyst, Helsinki</span><a class="label" href="#top">Back to top ↑</a></div></div></footer>
+<script>
+(function () {
+  var b = document.getElementById('copy-email');
+  if (!b) return;
+  b.addEventListener('click', function () {
+    var t = b.getAttribute('data-copy');
+    var ok = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy email'; }, 1600); };
+    var fb = function () { var r = document.createRange(); r.selectNodeContents(document.getElementById('email-text')); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fb); else fb();
+  });
+})();
+(function () {
+  var nav = document.getElementById('nav');
+  var onS = function () { if (nav) nav.classList.toggle('scrolled', window.scrollY > 24); };
+  window.addEventListener('scroll', onS, { passive: true }); onS();
+  document.querySelectorAll('.case, .mcard, .contact-card').forEach(function (el) {
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+  var c = document.getElementById('field');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), pts = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#7aaeff'; }
+  function seed() {
+    var r = c.getBoundingClientRect(); W = r.width; H = r.height;
+    c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pts = []; var n = Math.round(Math.min(220, W / 6));
+    for (var i = 0; i < n; i++) pts.push({ x: Math.random(), j: (Math.random() - .5), s: Math.random() * 1.6 + .6, k: Math.random() < .18 });
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    var a = css('--data'), b = css('--mkt'), g = css('--line');
+    ctx.strokeStyle = g; ctx.lineWidth = 1; ctx.globalAlpha = .5;
+    for (var x = 0; x < W; x += 64) { ctx.beginPath(); ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); ctx.stroke(); }
+    for (var y = 0; y < H; y += 64) { ctx.beginPath(); ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5); ctx.stroke(); }
+    var f = function (u) { return H * (.78 - .42 * u) + Math.sin(u * 6 + t / 2600) * H * .05; };
+    ctx.globalAlpha = .55; ctx.strokeStyle = a; ctx.lineWidth = 1.5; ctx.setLineDash([4, 6]); ctx.beginPath();
+    for (var u = 0; u <= 1.001; u += .01) { var px = u * W, py = f(u); u ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+    ctx.stroke(); ctx.setLineDash([]);
+    pts.forEach(function (p, i) {
+      var px = p.x * W, py = f(p.x) + p.j * H * .32 + Math.sin(t / 1800 + i) * 3;
+      ctx.globalAlpha = p.k ? .9 : .35; ctx.fillStyle = p.k ? b : a;
+      ctx.beginPath(); ctx.arc(px, py, p.k ? p.s + 1.2 : p.s, 0, 6.283); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+  }
+  seed(); draw(0);
+  window.addEventListener('resize', function () { seed(); draw(performance.now()); });
+  if (!still) { var loop = function (t) { draw(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+})();
+</script>
+</body>
+</html>

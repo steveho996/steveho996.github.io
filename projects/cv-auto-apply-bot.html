@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Local CV auto-apply bot · Duc Ho</title>
+<meta name="description" content="An AI pipeline that collects job postings, scores them in SQL and drafts a tailored CV for each one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/duc-ho.webp">
+</head>
+<body>
+<header class="nav" id="nav"><div class="wrap"><div class="nav-pill"><a class="brand" href="../index.html"><span class="mono" aria-hidden="true">DH</span><span>Duc Ho</span></a><nav aria-label="Main"><ul><li><a class="nl" href="../index.html">Home</a></li><li><a class="nl" href="../work.html" aria-current="page">Case studies</a></li><li><a class="nl" href="../about.html">About</a></li><li><a class="nl" href="../marketing.html">Marketing</a></li><li><a class="nl" href="../index.html#contact">Contact</a></li></ul></nav></div></div></header>
+<main id="top" class="data">
+
+<section class="page-head"><div class="wrap">
+  <div class="crumbs"><a class="label" href="../index.html">Home</a><span class="label">/</span><a class="label" href="../work.html">Case studies</a><span class="label">/</span><span class="label">AI agents · Automation · <span>In progress</span></span></div>
+  <h1>Local CV auto-apply bot</h1>
+  <p class="lede">A work-in-progress pipeline that collects job postings from my inbox, filters and scores them in SQL, and drafts a tailored CV and cover letter for each role, with me reviewing every application.</p>
+</div></section>
+<div class="wrap"><figure class="cover"><img src="../assets/img/cover-cvbot.webp" alt="Cover image for Local CV auto-apply bot" loading="lazy"></figure><div class="meta"><div><span class="label">Role</span><p>Builder</p></div><div><span class="label">Stack</span><p>Claude Code, MCP servers (Playwright, Firecrawl, Gmail), SQLite</p></div><div><span class="label">Status</span><p>In progress</p></div><div><span class="label">Links</span><p><a href="https://claude.ai/artifact/C26Jh7ENNvtjdXSG8bh89v" target="_blank" rel="noopener">Starter Job Radar ↗</a></p></div></div></div>
+<div class="wrap"><div class="cs"><span class="label">Pilot 1</span><div><h2>Full autopilot, and why it stalled</h2><p>The first idea was fully automatic: scrape job alerts from Gmail and Duunitori, tailor the CV and cover letter, then let Playwright click Apply and fill in every form. I also built a "Starter Job Radar" page to see all collected jobs at a glance.</p><h3>What went wrong</h3><ul class="dots"><li>Every application site uses a different form, which confused the AI</li><li>Some sites require a login, which stopped the bot at step one</li><li>API calls add cost</li></ul></div></div><div class="cs"><span class="label">Pilot 2</span><div><h2>A human-in-the-loop pipeline</h2><ol class="steps"><li><span><b>Collect</b> job postings from Gmail alerts.</span></li><li><span><b>Filter and score</b> in SQLite: keywords like data analyst, Power BI, SQL, trainee and graduate; any Finnish city; exclude roles requiring Finnish. Filtering logic lives in SQL.</span></li><li><span><b>Tailor</b> with the Claude API: adjust summary and bullets to the job description and draft a cover letter, never inventing skills.</span></li><li><span><b>Review</b> in a queue with title, link, match score and tailored CV. I submit manually, about 2 minutes each.</span></li><li><span><b>Track</b> each application's status to analyze response rates later.</span></li></ol></div></div>
+  <div class="cs"><span class="label">Source</span><div><p>The full write-up, with screenshots and files, is on <a href="https://stump-saffron-fdf.notion.site/Local-CV-Auto-Apply-Bot-Test-Notes-427b16418ab2807bad67f80d4f906568" target="_blank" rel="noopener">my Notion case study ↗</a>.</p></div></div>
+</div>
+<div class="wrap"><nav class="next" aria-label="More case studies">
+  <a href="rpa-bot.html"><span class="label">← Previous</span><span class="t">Enterprise RPA bot</span></a>
+  <a href="gaming-engagement.html"><span class="label">Next →</span><span class="t">Predicting online gaming behavior</span></a>
+</nav></div>
+
+<section class="block contact" id="contact">
+  <div class="wrap"><div class="contact-card">
+    <span class="aura" aria-hidden="true"></span>
+    <span class="label">Contact · Helsinki, EET</span>
+    <h2>Got data that needs a <em>story?</em></h2>
+    <div class="contact-grid">
+      <div>
+        <span class="label">Email</span>
+        <p id="email-text">holuongduc@gmail.com</p>
+        <button type="button" class="copy" id="copy-email" data-copy="holuongduc@gmail.com">Copy email</button>
+      </div>
+      <div>
+        <span class="label">Phone · Location</span>
+        <p>+358 44 246 0896</p>
+        <p>Helsinki, Finland</p>
+      </div>
+      <div>
+        <span class="label">Elsewhere</span>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/steve-ho-/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/steveho996" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.instagram.com/hld_steve/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+<footer><div class="wrap"><div class="wordmark" aria-hidden="true">Duc Ho</div><div class="foot-row"><span class="label">© 2026 Duc Ho · Data analyst, Helsinki</span><a class="label" href="#top">Back to top ↑</a></div></div></footer>
+<script>
+(function () {
+  var b = document.getElementById('copy-email');
+  if (!b) return;
+  b.addEventListener('click', function () {
+    var t = b.getAttribute('data-copy');
+    var ok = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy email'; }, 1600); };
+    var fb = function () { var r = document.createRange(); r.selectNodeContents(document.getElementById('email-text')); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fb); else fb();
+  });
+})();
+(function () {
+  var nav = document.getElementById('nav');
+  var onS = function () { if (nav) nav.classList.toggle('scrolled', window.scrollY > 24); };
+  window.addEventListener('scroll', onS, { passive: true }); onS();
+  document.querySelectorAll('.case, .mcard, .contact-card').forEach(function (el) {
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+  var c = document.getElementById('field');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), pts = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#7aaeff'; }
+  function seed() {
+    var r = c.getBoundingClientRect(); W = r.width; H = r.height;
+    c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pts = []; var n = Math.round(Math.min(220, W / 6));
+    for (var i = 0; i < n; i++) pts.push({ x: Math.random(), j: (Math.random() - .5), s: Math.random() * 1.6 + .6, k: Math.random() < .18 });
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    var a = css('--data'), b = css('--mkt'), g = css('--line');
+    ctx.strokeStyle = g; ctx.lineWidth = 1; ctx.globalAlpha = .5;
+    for (var x = 0; x < W; x += 64) { ctx.beginPath(); ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); ctx.stroke(); }
+    for (var y = 0; y < H; y += 64) { ctx.beginPath(); ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5); ctx.stroke(); }
+    var f = function (u) { return H * (.78 - .42 * u) + Math.sin(u * 6 + t / 2600) * H * .05; };
+    ctx.globalAlpha = .55; ctx.strokeStyle = a; ctx.lineWidth = 1.5; ctx.setLineDash([4, 6]); ctx.beginPath();
+    for (var u = 0; u <= 1.001; u += .01) { var px = u * W, py = f(u); u ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+    ctx.stroke(); ctx.setLineDash([]);
+    pts.forEach(function (p, i) {
+      var px = p.x * W, py = f(p.x) + p.j * H * .32 + Math.sin(t / 1800 + i) * 3;
+      ctx.globalAlpha = p.k ? .9 : .35; ctx.fillStyle = p.k ? b : a;
+      ctx.beginPath(); ctx.arc(px, py, p.k ? p.s + 1.2 : p.s, 0, 6.283); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+  }
+  seed(); draw(0);
+  window.addEventListener('resize', function () { seed(); draw(performance.now()); });
+  if (!still) { var loop = function (t) { draw(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+})();
+</script>
+</body>
+</html>

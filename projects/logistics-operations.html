@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Logistics operation analysis · Duc Ho</title>
+<meta name="description" content="Route profitability, driver safety, seasonal demand and maintenance costs across a trucking database.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/duc-ho.webp">
+</head>
+<body>
+<header class="nav" id="nav"><div class="wrap"><div class="nav-pill"><a class="brand" href="../index.html"><span class="mono" aria-hidden="true">DH</span><span>Duc Ho</span></a><nav aria-label="Main"><ul><li><a class="nl" href="../index.html">Home</a></li><li><a class="nl" href="../work.html" aria-current="page">Case studies</a></li><li><a class="nl" href="../about.html">About</a></li><li><a class="nl" href="../marketing.html">Marketing</a></li><li><a class="nl" href="../index.html#contact">Contact</a></li></ul></nav></div></div></header>
+<main id="top" class="data">
+
+<section class="page-head"><div class="wrap">
+  <div class="crumbs"><a class="label" href="../index.html">Home</a><span class="label">/</span><a class="label" href="../work.html">Case studies</a><span class="label">/</span><span class="label">PostgreSQL · Power Query · ETL</span></div>
+  <h1>Logistics operation analysis</h1>
+  <p class="lede">Logistics runs on thin margins, so this project asks the questions a transportation company faces every day: which routes make money, which drivers are a safety risk, how seasons affect capacity and where maintenance eats into margin.</p>
+</div></section>
+<div class="wrap"><figure class="cover"><img src="../assets/img/cover-logistics.webp" alt="Cover image for Logistics operation analysis" loading="lazy"></figure><div class="meta"><div><span class="label">Role</span><p>Data analyst</p></div><div><span class="label">Stack</span><p>Power Query, PostgreSQL, VS Code, GitHub</p></div><div><span class="label">Data</span><p>14 linked tables of trucking operations, 2022–2024</p></div><div><span class="label">Links</span><p><a href="https://github.com/steveho996/SQL-Logistics-Operation-Analyst" target="_blank" rel="noopener">GitHub repo ↗</a></p></div></div></div>
+<div class="wrap"><div class="stats"><div class="stat"><b>14</b><span>linked tables</span></div><div class="stat"><b>361,799</b><span>total records</span></div><div class="stat"><b>57,096</b><span>loads and trips</span></div><div class="stat"><b>3</b><span>years of operations</span></div></div><div class="cs"><span class="label">Data model</span><div><h2>Facts, costs and dimensions</h2><p>Loads flow into trips and delivery events. Fuel, maintenance and safety tables hold costs. Drivers, trucks, trailers, customers, facilities and routes are the dimensions.</p><figure class="chart"><div class="chart-title"><b>Largest tables by row count</b><span class="label">rows</span></div><div class="bars"><div class="bar"><span>Fuel purchases</span><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="val">131,120</span></div><div class="bar"><span>Delivery events</span><span class="track"><span class="fill" style="width:87.1%"></span></span><span class="val">114,192</span></div><div class="bar"><span>Loads</span><span class="track"><span class="fill" style="width:43.5%"></span></span><span class="val">57,096</span></div><div class="bar"><span>Trips</span><span class="track"><span class="fill" style="width:43.5%"></span></span><span class="val">57,096</span></div><div class="bar"><span>Maintenance</span><span class="track"><span class="fill" style="width:5.0%"></span></span><span class="val">6,533</span></div><div class="bar"><span>Driver monthly</span><span class="track"><span class="fill" style="width:3.7%"></span></span><span class="val">4,914</span></div><div class="bar"><span>Truck utilization</span><span class="track"><span class="fill" style="width:3.2%"></span></span><span class="val">4,213</span></div></div></figure></div></div><div class="cs"><span class="label">ETL</span><div><h2>Extract, transform, load</h2><ol class="steps"><li><span><b>Extract.</b> CSV exports from the operations database, inspected in Power Query for structure, types and quality.</span></li><li><span><b>Transform.</b> Cleaned and standardized in Power Query.</span></li><li><span><b>Load.</b> Clean files loaded into PostgreSQL using a schema defined in <code>schema.sql</code>, then queried.</span></li></ol><h3>SQL used</h3><ul class="dots"><li>INNER and LEFT joins, GROUP BY with SUM, AVG and COUNT</li><li>Window functions: ROW_NUMBER, RANK, moving averages</li><li>CTEs, date and time calculations, conditional aggregation</li></ul></div></div><div class="cs"><span class="label">Questions</span><div><h2>Three areas of analysis</h2><h3>Fleet performance and maintenance</h3><ul class="dots"><li>Maintenance cost per mile to find high-cost trucks</li><li>Revenue impact of equipment downtime</li><li>Risk scores to prioritize fleet interventions</li></ul><h3>Safety and risk</h3><ul class="dots"><li>Weighted driver risk scores (preventable incidents, at-fault rate, injuries)</li><li>Incident rates per 100,000 miles</li><li>Driver and truck combinations with elevated incident rates</li></ul><h3>Seasonal revenue</h3><ul class="dots"><li>Quarterly demand by freight type: dry van, refrigerated, flatbed</li><li>Month-over-month growth and 3-month moving averages</li><li>Spot vs contract dynamics by season</li></ul></div></div><div class="cs"><span class="label">Insights</span><div><h2>What the data says</h2><ul class="dots"><li><b>Customers:</b> revenue is concentrated in a few high-value contract customers in retail and consumer goods. Inactive accounts are millions in lost potential.</li><li><b>Drivers:</b> experienced, hub-based drivers have the best on-time rates, and on-time performance tends to go with safer driving.</li><li><b>Maintenance:</b> older, high-mileage trucks drive most maintenance cost and downtime.</li><li><b>Fuel:</b> newer trucks get better MPG; traffic and elevation hurt it. Small MPG gains cut fleet fuel cost a lot.</li><li><b>Routes:</b> short-haul, high-rate routes have the best margins; long-haul brings revenue but lower margin.</li><li><b>Safety:</b> preventable incidents cluster around newer drivers and congested metro areas, with a winter spike.</li><li><b>Trips:</b> there is room to cut empty miles and balance freight across terminals.</li></ul></div></div>
+  <div class="cs"><span class="label">Source</span><div><p>The full write-up, with screenshots and files, is on <a href="https://stump-saffron-fdf.notion.site/Logistics-Operation-Analysis-32ab16418ab2800cbe39f81ea53d42ef" target="_blank" rel="noopener">my Notion case study ↗</a>.</p></div></div>
+</div>
+<div class="wrap"><nav class="next" aria-label="More case studies">
+  <a href="customer-churn.html"><span class="label">← Previous</span><span class="t">Customer churn analysis</span></a>
+  <a href="gaucho-allergen-app.html"><span class="label">Next →</span><span class="t">Gaucho Helsinki allergen app</span></a>
+</nav></div>
+
+<section class="block contact" id="contact">
+  <div class="wrap"><div class="contact-card">
+    <span class="aura" aria-hidden="true"></span>
+    <span class="label">Contact · Helsinki, EET</span>
+    <h2>Got data that needs a <em>story?</em></h2>
+    <div class="contact-grid">
+      <div>
+        <span class="label">Email</span>
+        <p id="email-text">holuongduc@gmail.com</p>
+        <button type="button" class="copy" id="copy-email" data-copy="holuongduc@gmail.com">Copy email</button>
+      </div>
+      <div>
+        <span class="label">Phone · Location</span>
+        <p>+358 44 246 0896</p>
+        <p>Helsinki, Finland</p>
+      </div>
+      <div>
+        <span class="label">Elsewhere</span>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/steve-ho-/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/steveho996" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.instagram.com/hld_steve/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+<footer><div class="wrap"><div class="wordmark" aria-hidden="true">Duc Ho</div><div class="foot-row"><span class="label">© 2026 Duc Ho · Data analyst, Helsinki</span><a class="label" href="#top">Back to top ↑</a></div></div></footer>
+<script>
+(function () {
+  var b = document.getElementById('copy-email');
+  if (!b) return;
+  b.addEventListener('click', function () {
+    var t = b.getAttribute('data-copy');
+    var ok = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy email'; }, 1600); };
+    var fb = function () { var r = document.createRange(); r.selectNodeContents(document.getElementById('email-text')); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fb); else fb();
+  });
+})();
+(function () {
+  var nav = document.getElementById('nav');
+  var onS = function () { if (nav) nav.classList.toggle('scrolled', window.scrollY > 24); };
+  window.addEventListener('scroll', onS, { passive: true }); onS();
+  document.querySelectorAll('.case, .mcard, .contact-card').forEach(function (el) {
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+  var c = document.getElementById('field');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), pts = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#7aaeff'; }
+  function seed() {
+    var r = c.getBoundingClientRect(); W = r.width; H = r.height;
+    c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pts = []; var n = Math.round(Math.min(220, W / 6));
+    for (var i = 0; i < n; i++) pts.push({ x: Math.random(), j: (Math.random() - .5), s: Math.random() * 1.6 + .6, k: Math.random() < .18 });
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    var a = css('--data'), b = css('--mkt'), g = css('--line');
+    ctx.strokeStyle = g; ctx.lineWidth = 1; ctx.globalAlpha = .5;
+    for (var x = 0; x < W; x += 64) { ctx.beginPath(); ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); ctx.stroke(); }
+    for (var y = 0; y < H; y += 64) { ctx.beginPath(); ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5); ctx.stroke(); }
+    var f = function (u) { return H * (.78 - .42 * u) + Math.sin(u * 6 + t / 2600) * H * .05; };
+    ctx.globalAlpha = .55; ctx.strokeStyle = a; ctx.lineWidth = 1.5; ctx.setLineDash([4, 6]); ctx.beginPath();
+    for (var u = 0; u <= 1.001; u += .01) { var px = u * W, py = f(u); u ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+    ctx.stroke(); ctx.setLineDash([]);
+    pts.forEach(function (p, i) {
+      var px = p.x * W, py = f(p.x) + p.j * H * .32 + Math.sin(t / 1800 + i) * 3;
+      ctx.globalAlpha = p.k ? .9 : .35; ctx.fillStyle = p.k ? b : a;
+      ctx.beginPath(); ctx.arc(px, py, p.k ? p.s + 1.2 : p.s, 0, 6.283); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+  }
+  seed(); draw(0);
+  window.addEventListener('resize', function () { seed(); draw(performance.now()); });
+  if (!still) { var loop = function (t) { draw(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+})();
+</script>
+</body>
+</html>
