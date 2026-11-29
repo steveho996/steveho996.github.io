@@ -1,6 +1,7 @@
 /* Duc Ho portfolio, v2 "Signal".
    Layout: graphite ground with a live scatter-plot field behind the hero; oversized grotesque display type
    with serif-italic accent words; floating glass nav; rounded image cards with cursor spotlight.
+   Fonts: Bricolage Grotesque (headings), Geist (text, labels), Instrument Serif italic (accent words only).
    Blue/cyan = data, pink/coral = marketing, amber = automation and highlights. */
 :root {
   --ink: #08090d;        /* page ground, blue-biased graphite */
@@ -23,7 +24,7 @@
   --display: "Bricolage Grotesque", "Helvetica Neue", Arial, system-ui, sans-serif;
   --serif: "Instrument Serif", "Times New Roman", Georgia, serif;
   --body: "Geist", "Helvetica Neue", Arial, system-ui, sans-serif;
-  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --mono: var(--body); /* labels share the body face: 3 families total */
   --r: 22px;
   --max: 1240px;
   color-scheme: dark;
