@@ -448,3 +448,5 @@ body:has(main.mkt-page) { --ink: #120a10; --ink-2: #1d1019; --ink-3: #2b1825; --
 .video a:hover img { opacity: .85; }
 .video figcaption { background: var(--ink-2); padding: 12px 14px; font-size: 13px; color: var(--mute); border-top: 1px solid var(--line); }
 .h1-name .nick { font-size: .5em; letter-spacing: 0; vertical-align: .32em; background: linear-gradient(100deg, var(--data), var(--data-2)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .04em; }
+.email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.email-row .copy { margin-top: 0; }
