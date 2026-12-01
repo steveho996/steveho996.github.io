@@ -292,10 +292,10 @@ section.block { position: relative; padding-block: clamp(64px, 9vw, 120px); }
 @media (max-width: 760px) { .cs { grid-template-columns: 1fr; gap: 10px; } .cs > .label { position: static; } }
 
 .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 10px; }
-.steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 16px 18px; border-radius: 16px; background: var(--ink-2); border: 1px solid var(--line); }
-.steps li::before { content: counter(s, decimal-leading-zero); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; font: 500 12px/1 var(--mono); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.steps > li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 16px 18px; border-radius: 16px; background: var(--ink-2); border: 1px solid var(--line); }
+.steps > li::before { content: counter(s, decimal-leading-zero); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; font: 500 12px/1 var(--mono); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); }
 .steps li b { color: var(--hi); font-weight: 600; }
-.steps li > span { align-self: center; min-width: 0; }
+.steps > li > span { align-self: center; min-width: 0; }
 
 .tbl-wrap { overflow-x: auto; margin: 6px 0 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--ink-2); }
 table { border-collapse: collapse; width: 100%; font-size: 14px; }
@@ -454,3 +454,4 @@ body:has(main.mkt-page) { --ink: #120a10; --ink-2: #1d1019; --ink-3: #2b1825; --
 .tbl-wrap table{min-width:520px}
 .cs code,.cs a{overflow-wrap:anywhere}
 .cs > div{min-width:0}
+.steps .dots{margin-top:10px}
