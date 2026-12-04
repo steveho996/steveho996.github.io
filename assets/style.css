@@ -455,3 +455,4 @@ body:has(main.mkt-page) { --ink: #120a10; --ink-2: #1d1019; --ink-3: #2b1825; --
 .cs code,.cs a{overflow-wrap:anywhere}
 .cs > div{min-width:0}
 .steps .dots{margin-top:10px}
+.skills.two{grid-template-columns:repeat(2,1fr)}@media (max-width:900px){.skills.two{grid-template-columns:1fr}}
