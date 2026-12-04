@@ -460,3 +460,4 @@ body:has(main.mkt-page) { --ink: #120a10; --ink-2: #1d1019; --ink-3: #2b1825; --
 .auto-skills{margin-bottom:18px}.auto-skills ul{display:grid;grid-template-columns:repeat(2,1fr);column-gap:36px}@media (max-width:700px){.auto-skills ul{grid-template-columns:1fr}}
 .cv-skills ul{display:block}.cv-skills li{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:20px;justify-content:start}.cv-skills li b{color:var(--hi);font-weight:600}.cv-skills li span{color:var(--paper)}@media (max-width:700px){.cv-skills li{grid-template-columns:1fr;gap:4px}}
 .skills-stack{display:grid;gap:18px}
+.cv-skills .proof{display:block;margin-top:6px;font:400 13px/1.5 var(--body);font-style:normal;color:var(--mute)}.cv-skills .proof a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}.cv-skills .proof a:hover{border-bottom-color:var(--accent)}
