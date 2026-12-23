@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Automated video pipeline with Claude Code and n8n · Duc Ho</title>
+<meta name="description" content="AI agents write and review short Finnish lessons, Python renders the videos and n8n posts them to Facebook, with no AI tokens used for posting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Geist:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/duc-ho.webp">
+</head>
+<body>
+<header class="nav" id="nav"><div class="wrap"><div class="nav-pill"><a class="brand" href="../index.html"><span class="mono" aria-hidden="true">DH</span><span>Duc Ho</span></a><nav aria-label="Main"><ul><li><a class="nl" href="../index.html">Home</a></li><li><a class="nl" href="../work.html" aria-current="page">Case studies</a></li><li><a class="nl" href="../about.html">About me</a></li><li><a class="nl" href="../marketing.html">Marketing</a></li><li><a class="nl" href="../index.html#contact">Contact</a></li></ul></nav></div></div></header>
+<main id="top" class="data">
+
+<section class="page-head"><div class="wrap">
+  <div class="crumbs"><a class="label" href="../index.html">Home</a><span class="label">/</span><a class="label" href="../work.html">Case studies</a><span class="label">/</span><span class="label">AI agents · n8n</span></div>
+  <h1>Automated video pipeline with Claude Code and n8n</h1>
+  <p class="lede">I set up a content pipeline for YKI Finnish Exam Prep, a channel of short videos that prepare people for Finland's official language test. AI agents write, edit and review each lesson, a Python program renders the video, and an n8n workflow posts it to Facebook on weekdays. Five episodes are finished. The first is live, and scheduled posting starts on 4 January 2027.</p>
+</div></section>
+<div class="wrap"><figure class="cover"><img src="../assets/img/cover-yki.webp" alt="Cover: Claude Code makes the lessons, Google Drive holds them and n8n posts them on weekdays at 18:00" loading="lazy"></figure><div class="meta"><div><span class="label">Role</span><p>Project owner: concept, direction, tool choices, approvals and testing</p></div><div><span class="label">Stack</span><p>Claude Code, n8n, Python, ffmpeg, Facebook Graph API, Google Drive, GitHub</p></div><div><span class="label">Timeline</span><p>December 2026, ongoing</p></div><div><span class="label">Links</span><p><a href="https://www.facebook.com/reel/2233859904674100/" target="_blank" rel="noopener">Watch the first video ↗</a></p></div></div></div>
+<div class="wrap"><div class="cs"><span class="label">Problem</span><div><h2>The problem</h2><p>People who need the YKI test for citizenship or work often study in small pockets of time. Short daily lessons suit them, but daily video is a lot of repeated work: write, check the Finnish, edit, subtitle, export, caption and post.</p><p>The question I set out to answer: <b>can one person run a daily language channel without the teaching becoming inaccurate?</b></p><div class="gallery one"><figure><img src="../assets/img/yki-episodes.webp" alt="One frame from each of the five finished episodes" loading="lazy"><figcaption>One frame from each of the five finished episodes</figcaption></figure></div></div></div><div class="cs"><span class="label">Pipeline</span><div><h2>How it works</h2><ol class="steps"><li><span><b>Write and review.</b> A planner agent writes the script. A reviewer agent checks the Finnish and the exam facts before any editing starts.</span></li><li><span><b>Render.</b> A Python program turns the script into a vertical video with voice, subtitles and animation. It checks every frame so that text never sits under the app's buttons.</span></li><li><span><b>Review again.</b> A video needs at least 85 out of 100 and no critical errors. Anything less goes back to be fixed.</span></li><li><span><b>Post.</b> The approved video and its caption go into a Google Drive folder, and n8n does the rest.</span></li></ol></div></div><div class="cs"><span class="label">Claude Code</span><div><h2>How I used Claude Code</h2><p>I worked with Claude Code by conversation: I described what I wanted, looked at the result, and approved it or asked for changes. Claude Code wrote the code, scripts and reviews under my direction. I made the product decisions and gave the final approvals.</p><ol class="steps"><li><span><b>Built a team.</b> I asked for three agents with separate jobs: a content planner, a motion graphics editor and a quality reviewer.</span></li><li><span><b>Started small.</b> I planned a three-video trial, then focused on one video first and asked for animations that illustrate the lesson.</span></li><li><span><b>Turned feedback into rules.</b> When the reviewer suggested improvements, I approved them and they went into a shared brand guide that every later video follows.</span></li><li><span><b>Corrected what AI missed.</b> I chose the voice after hearing samples. I also noticed that "YKI" was being spelled out in English, so I had it changed to the Finnish pronunciation and all five videos rendered again.</span></li><li><span><b>Moved the work off my PC.</b> Videos went to Google Drive, code went to GitHub, and Claude Code now runs in the cloud too.</span></li></ol></div></div><div class="cs"><span class="label">n8n</span><div><h2>How I used n8n</h2><ol class="steps"><li><span><b>Connected it to Claude Code.</b> Claude Code then built the workflow in my n8n account from my instructions.</span></li><li><span><b>Gave it access.</b> I created the Facebook app and saved the page's access key in n8n.</span></li><li><span><b>Tested safely.</b> The first run uploaded a private draft, so nothing public could go wrong.</span></li><li><span><b>Went live.</b> I published the first video, checked it was publicly visible, and then switched on the weekday schedule.</span></li></ol><h3>Inside the workflow</h3><p>The workflow has 19 steps. On each run it:</p><ul class="dots"><li>Lists the Google Drive folder and picks the lowest episode number.</li><li>Stops if there are two versions of the episode or no caption.</li><li>Uploads the video to Facebook.</li><li>Moves the files to a <i>Posted</i> folder <b>just before</b> publishing, so a rerun cannot post the same video twice.</li><li>Publishes the Reel, waits 10 minutes and checks that it is live.</li><li>Moves anything it cannot confirm to a <i>Rejected</i> folder and reports the failure.</li></ul></div></div><div class="cs"><span class="label">Why n8n</span><div><h2>Why n8n instead of an AI agent</h2><p>I could have asked an AI agent to post each video. I chose n8n for two main reasons:</p><ol class="steps"><li><span><b>My PC doesn't have to stay on.</b> n8n runs in the cloud, so videos go out at 18:00 Finnish time even when my computer is off.</span></li><li><span><b>It saves AI tokens.</b> Posting follows the same steps every day. The n8n workflow has no AI steps, so posting a video uses no tokens. I keep the tokens for work that needs judgement, such as writing and reviewing lessons.</span></li></ol><div class="tbl-wrap"><table><thead><tr><th></th><th>AI agent posts the video</th><th>n8n posts the video</th></tr></thead><tbody><tr><td><b>AI tokens per post</b></td><td>Used every time</td><td>None</td></tr><tr><td><b>How it behaves</b></td><td>Decides what to do on each run</td><td>Follows the same steps on each run</td></tr><tr><td><b>Best for</b></td><td>Writing, reviewing, solving problems</td><td>Repeated tasks on a schedule</td></tr></tbody></table></div><p>n8n also suited the project in practice. I already had an account, it connects to Google Drive, it stores the Facebook access key outside my code, and it shows the result of every step.</p><p class="takeaway"><b>The trade-off:</b> n8n only posts what is ready. I still use Claude Code to make new videos, and the queue has to be kept full.</p></div></div><div class="cs"><span class="label">Results</span><div><h2>Results so far</h2><ul class="dots"><li><b>5 episodes finished</b>, with final review scores of 96 to 98 out of 100. The scores come from the AI reviewer, not from viewers.</li><li><b>2 critical teaching errors caught before editing.</b> One script used the wrong official names for two parts of the exam. Another taught a grammar rule that was too general. They scored 72 and 83, and were fixed and approved in the next round.</li><li><b>About 1 minute to render</b> a 48-second video on a 4-core cloud machine.</li><li><b>1 video live on Facebook</b>, with 4 more queued.</li></ul><h3>Not proven yet</h3><p>The first scheduled post is due on 4 January 2027, and the final "is it live?" check has not yet completed a full run. There is no audience data yet. TikTok and YouTube are not automated.</p></div></div><div class="cs"><span class="label">Lessons</span><div><h2>What I learned</h2><ul class="dots"><li><b>Review before you produce.</b> Fixing a wrong rule in a script is much cheaper than fixing it in a finished video.</li><li><b>Use AI where it adds value.</b> AI agents suit writing and reviewing. A fixed workflow suits posting, and it costs no tokens to run.</li><li><b>Plan for failure first.</b> The most useful parts of the workflow are the ones that prevent double posts and flag anything uncertain.</li><li><b>Keep a person in charge.</b> Automatic checks can measure loudness, but I still had to listen to judge whether the voice sounded right.</li></ul><h3>Next steps</h3><ul class="dots"><li>Confirm the first week of scheduled posts.</li><li>Track views and average watch time by lesson series, then use the results to choose topics.</li><li>Add TikTok and YouTube.</li></ul></div></div></div>
+<div class="wrap"><nav class="next" aria-label="More case studies">
+  <a href="cv-auto-apply-bot.html"><span class="label">← Previous</span><span class="t">ApplyCrew: a job-hunt assistant agent team</span></a>
+  <a href="gaming-engagement.html"><span class="label">Next →</span><span class="t">Predicting online gaming behavior</span></a>
+</nav></div>
+
+<section class="block contact" id="contact">
+  <div class="wrap"><div class="contact-card">
+    <span class="aura" aria-hidden="true"></span>
+    <span class="label">Contact · Helsinki, EET</span>
+    <h2>Got data that needs a <em>story?</em></h2>
+    <div class="contact-grid">
+      <div>
+        <span class="label">Email</span>
+        <p class="email-row"><span id="email-1">holuongduc@gmail.com</span> <button type="button" class="copy" data-copy="holuongduc@gmail.com" data-target="email-1">Copy</button></p>
+        <p class="email-row"><span id="email-2">steveho996@gmail.com</span> <button type="button" class="copy" data-copy="steveho996@gmail.com" data-target="email-2">Copy</button></p>
+      </div>
+      <div>
+        <span class="label">Phone · Location</span>
+        <p>+358 44 246 0896</p>
+        <p>Helsinki, Finland</p>
+      </div>
+      <div>
+        <span class="label">Elsewhere</span>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/steve-ho-/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/steveho996" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.instagram.com/hld_steve/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+<footer><div class="wrap"><div class="wordmark" aria-hidden="true">Duc Ho</div><div class="foot-row"><span class="label">© 2026 Duc Ho · Data analyst, Helsinki</span><a class="label" href="#top">Back to top ↑</a></div></div></footer>
+<script>
+(function () {
+  document.querySelectorAll('.copy[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.getAttribute('data-copy'), label = b.textContent;
+      var ok = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = label; }, 1600); };
+      var fb = function () { var r = document.createRange(); r.selectNodeContents(document.getElementById(b.getAttribute('data-target'))); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fb); else fb();
+    });
+  });
+})();
+(function () {
+  var nav = document.getElementById('nav');
+  var onS = function () { if (nav) nav.classList.toggle('scrolled', window.scrollY > 24); };
+  window.addEventListener('scroll', onS, { passive: true }); onS();
+  document.querySelectorAll('.case, .mcard, .contact-card').forEach(function (el) {
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+  var c = document.getElementById('field');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), pts = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#7aaeff'; }
+  function seed() {
+    var r = c.getBoundingClientRect(); W = r.width; H = r.height;
+    c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pts = []; var n = Math.round(Math.min(220, W / 6));
+    for (var i = 0; i < n; i++) pts.push({ x: Math.random(), j: (Math.random() - .5), s: Math.random() * 1.6 + .6, k: Math.random() < .18 });
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    var a = css('--data'), b = css('--mkt'), g = css('--line');
+    ctx.strokeStyle = g; ctx.lineWidth = 1; ctx.globalAlpha = .5;
+    for (var x = 0; x < W; x += 64) { ctx.beginPath(); ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); ctx.stroke(); }
+    for (var y = 0; y < H; y += 64) { ctx.beginPath(); ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5); ctx.stroke(); }
+    var f = function (u) { return H * (.78 - .42 * u) + Math.sin(u * 6 + t / 2600) * H * .05; };
+    ctx.globalAlpha = .55; ctx.strokeStyle = a; ctx.lineWidth = 1.5; ctx.setLineDash([4, 6]); ctx.beginPath();
+    for (var u = 0; u <= 1.001; u += .01) { var px = u * W, py = f(u); u ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+    ctx.stroke(); ctx.setLineDash([]);
+    pts.forEach(function (p, i) {
+      var px = p.x * W, py = f(p.x) + p.j * H * .32 + Math.sin(t / 1800 + i) * 3;
+      ctx.globalAlpha = p.k ? .9 : .35; ctx.fillStyle = p.k ? b : a;
+      ctx.beginPath(); ctx.arc(px, py, p.k ? p.s + 1.2 : p.s, 0, 6.283); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+  }
+  seed(); draw(0);
+  window.addEventListener('resize', function () { seed(); draw(performance.now()); });
+  if (!still) { var loop = function (t) { draw(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+})();
+</script>
+</body>
+</html>

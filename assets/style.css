@@ -177,9 +177,10 @@ section.block { position: relative; padding-block: clamp(64px, 9vw, 120px); }
 .case.small h3 { font-size: 18px; }
 .case.small p { font-size: 14px; }
 .cases.four { grid-template-columns: repeat(4, 1fr); }
+.cases.three { grid-template-columns: repeat(3, 1fr); }
 .cases.gap { margin: 20px 0 56px; }
-@media (max-width: 1040px) { .cases.four { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 720px) { .cases, .cases.four { grid-template-columns: 1fr; } }
+@media (max-width: 1040px) { .cases.four { grid-template-columns: 1fr 1fr; } .cases.three { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .cases, .cases.four, .cases.three { grid-template-columns: 1fr; } }
 .badge { position: absolute; z-index: 3; top: 14px; left: 14px; font: 600 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 8px 11px; border-radius: 999px; background: var(--glass); backdrop-filter: blur(10px); color: var(--paper); border: 1px solid var(--line); }
 .badge.sun { background: var(--sun); color: #1a1205; border-color: transparent; box-shadow: 0 8px 24px -8px var(--sun); }
 
