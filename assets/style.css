@@ -462,3 +462,43 @@ body:has(main.mkt-page) { --ink: #120a10; --ink-2: #1d1019; --ink-3: #2b1825; --
 .cv-skills ul{display:block}.cv-skills li{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:20px;justify-content:start}.cv-skills li b{color:var(--hi);font-weight:600}.cv-skills li span{color:var(--paper)}@media (max-width:700px){.cv-skills li{grid-template-columns:1fr;gap:4px}}
 .skills-stack{display:grid;gap:18px}
 .cv-skills .proof{display:block;margin-top:6px;font:400 13px/1.5 var(--body);font-style:normal;color:var(--mute)}.cv-skills .proof a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}.cv-skills .proof a:hover{border-bottom-color:var(--accent)}
+
+/* My path: pinned stage, the line draws itself with scroll (home) */
+.path-stage { position: relative; height: 340svh; }
+.path-pin { position: sticky; top: 0; height: 100svh; display: grid; align-content: center; padding-top: 70px; }
+.path-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: center; width: 100%; }
+.path-kicker { display: inline-flex; align-items: center; gap: 10px; color: var(--mkt); }
+.path-kicker::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+.path-copy h2 { font: 700 clamp(38px, 5.6vw, 76px)/.95 var(--display); letter-spacing: -.045em; color: var(--hi); margin: 14px 0 clamp(18px, 3vw, 34px); text-wrap: balance; }
+.path-copy h2 em { font-size: 1.08em; }
+.path-step { min-height: 9.5em; }
+.path-step.swap { animation: pathSwap .5s cubic-bezier(.2, .7, .1, 1); }
+@keyframes pathSwap { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.path-num { color: var(--data); }
+.path-title { font: 600 clamp(20px, 2.2vw, 28px)/1.15 var(--display); color: var(--hi); margin: 8px 0 8px; letter-spacing: -.02em; }
+.path-body { margin: 0; color: var(--mute); max-width: 44ch; }
+.path-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; max-width: 260px; margin-top: 18px; }
+.path-bars i { height: 3px; border-radius: 3px; background: var(--line); transition: background .4s; }
+.path-bars i.on { background: linear-gradient(90deg, var(--mkt), var(--data)); }
+.path-count { margin: 18px 0 0; color: var(--mute); font-size: 14px; }
+.path-n { font: 700 28px/1 var(--display); color: var(--hi); font-variant-numeric: tabular-nums; margin-right: 6px; }
+.path-svg { width: 100%; height: auto; max-height: 64svh; overflow: visible; color: var(--line); }
+.path-nodes circle { fill: var(--ink); stroke: var(--line); stroke-width: 3; transition: stroke .4s, fill .4s; }
+.path-nodes text { font: 500 22px var(--body); fill: var(--mute); letter-spacing: .02em; transition: fill .4s; }
+.path-nodes .on circle { stroke: var(--mkt); }
+.path-nodes .node:nth-child(n+3).on circle { stroke: var(--data); }
+.path-nodes .on text { fill: var(--paper); }
+.path-nodes .goal.on circle { fill: var(--data); stroke: var(--data); }
+.path-nodes .goal text { font-weight: 700; }
+.path-rider .halo { fill: var(--data); opacity: .18; }
+.path-rider .dot { fill: var(--hi); }
+@media (max-width: 860px) {
+  .path-pin { padding-top: 148px; align-content: start; }
+  .path-grid { grid-template-columns: 1fr; gap: 8px; }
+  .path-svg { order: -1; max-height: 30svh; }
+  .path-copy h2 { margin-bottom: 12px; }
+  .path-step { min-height: 8.6em; }
+  .path-body { font-size: 15px; }
+}
+@media (max-width: 860px) and (max-height: 700px) { .path-count { display: none; } .path-svg { max-height: 26svh; } }
+@media (max-width: 860px) { .path-nodes text { font-size: 34px; } }
