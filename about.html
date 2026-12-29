@@ -36,6 +36,42 @@
   </div>
 </div></section>
 
+<section class="path-stage" id="path" aria-labelledby="path-title">
+  <div class="path-pin"><div class="wrap path-grid">
+    <div class="path-copy">
+      <span class="label path-kicker">My path</span>
+      <h2 id="path-title">From marketing <em>to data.</em></h2>
+      <div class="path-step" aria-live="polite">
+        <span class="label path-num">01 / 04</span>
+        <h3 class="path-title">Marketing &amp; sales in Vietnam</h3>
+        <p class="path-body">Social media, sales and events. I learned what customers actually do, and why the numbers behind a campaign matter.</p>
+      </div>
+      <div class="path-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p class="path-count" aria-live="off"><b class="path-n">0</b> data &amp; automation case studies built</p>
+    </div>
+    <svg class="path-svg" viewBox="0 0 1000 560" role="img" aria-label="A line drawn in four steps, from marketing in Vietnam to data analyst in Finland.">
+      <defs><linearGradient id="pathGrad" gradientUnits="userSpaceOnUse" x1="70" x2="930" y1="0" y2="0"><stop offset="0" style="stop-color:var(--mkt)"/><stop offset=".45" style="stop-color:var(--mkt-2)"/><stop offset=".6" style="stop-color:var(--data-2)"/><stop offset="1" style="stop-color:var(--data)"/></linearGradient></defs>
+      <g class="path-ghost" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round">
+        <path d="M70 470 C150 470 200 330 290 330 C380 330 410 400 500 400 C600 400 620 220 720 220 C820 220 840 90 930 90"/>
+      </g>
+      <g class="path-legs" fill="none" stroke="url(#pathGrad)" stroke-width="5" stroke-linecap="round">
+        <path pathLength="1" d="M70 470 C150 470 200 330 290 330"/>
+        <path pathLength="1" d="M290 330 C380 330 410 400 500 400"/>
+        <path pathLength="1" d="M500 400 C600 400 620 220 720 220"/>
+        <path pathLength="1" d="M720 220 C820 220 840 90 930 90"/>
+      </g>
+      <g class="path-nodes">
+        <g class="node on" transform="translate(70 470)"><circle r="9"/><text y="44" text-anchor="start" x="-14">Vietnam</text></g>
+        <g class="node" transform="translate(290 330)"><circle r="9"/><text y="-26" text-anchor="middle">Web3 growth</text></g>
+        <g class="node" transform="translate(500 400)"><circle r="9"/><text y="44" text-anchor="middle">Finland</text></g>
+        <g class="node" transform="translate(720 220)"><circle r="9"/><text y="-26" text-anchor="middle">Master's</text></g>
+        <g class="node goal" transform="translate(930 90)"><circle r="12"/><text y="-30" text-anchor="end" x="18">Data analyst</text></g>
+      </g>
+      <g class="path-rider" transform="translate(70 470)"><circle r="20" class="halo"/><circle r="6" class="dot"/></g>
+    </svg>
+  </div></div>
+</section>
+
 <section class="block"><div class="wrap">
   <div class="sec-head"><span class="label">Skills</span><h2>Tools I work with.</h2><span></span></div>
   <div class="skills-stack">
@@ -174,6 +210,55 @@
   seed(); draw(0);
   window.addEventListener('resize', function () { seed(); draw(performance.now()); });
   if (!still) { var loop = function (t) { draw(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+})();
+</script>
+<script>
+/* My path: one rAF loop, the line draws with scroll progress through the pinned stage. */
+(function () {
+  var stage = document.getElementById('path'); if (!stage) return;
+  var STEPS = [
+    ['Marketing &amp; sales in Vietnam', 'Social media, sales and events. I learned what customers actually do, and why the numbers behind a campaign matter.'],
+    ['Web3 growth', 'Growth and community work at NEAR Protocol. Every campaign came back to the same question: what does the data say?'],
+    ['A Master\'s in Finland', 'Data Analytics and Project Management, plus Microsoft PL-300, DP-900, AZ-900 and the IBM Data Warehouse Engineer certificate.'],
+    ['Next: data analyst', 'Trainee and intern data roles, where SQL, Python and Power BI meet the marketing know-how behind the numbers.']
+  ];
+  var CASES = 9, WIN = [0.06, 0.9];
+  var legs = [].slice.call(stage.querySelectorAll('.path-legs path'));
+  var nodes = [].slice.call(stage.querySelectorAll('.node'));
+  var bars = [].slice.call(stage.querySelectorAll('.path-bars i'));
+  var rider = stage.querySelector('.path-rider');
+  var num = stage.querySelector('.path-num'), title = stage.querySelector('.path-title'), body = stage.querySelector('.path-body');
+  var n = stage.querySelector('.path-n'), step = stage.querySelector('.path-step');
+  var lens = legs.map(function (p) { return p.getTotalLength(); });
+  legs.forEach(function (p) { p.style.strokeDasharray = '1 1'; p.style.strokeDashoffset = '1'; });
+  var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
+  var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
+  var last = -1, current = -1, lastN = -1;
+  function render() {
+    var r = stage.getBoundingClientRect(), vh = window.innerHeight;
+    if (r.bottom < 0 || r.top > vh) return;
+    var p = clamp(-r.top / Math.max(1, r.height - vh));
+    if (Math.abs(p - last) < 0.00005) return; last = p;
+    var u = clamp((p - WIN[0]) / (WIN[1] - WIN[0])) * legs.length;
+    var active = Math.min(legs.length - 1, Math.max(0, Math.floor(u)));
+    legs.forEach(function (path, i) {
+      var k = ease(clamp(u - i));
+      path.style.strokeDashoffset = String(1 - k);
+      if (i === active) { var pt = path.getPointAtLength(lens[i] * k); rider.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ')'); }
+    });
+    nodes.forEach(function (g, i) { g.classList.toggle('on', u >= i - 0.02); });
+    var c = Math.round(ease(clamp((u - 2) / 2)) * CASES);
+    if (c !== lastN) { lastN = c; n.textContent = c; }
+    if (active !== current) {
+      current = active;
+      num.textContent = '0' + (active + 1) + ' / 04';
+      title.innerHTML = STEPS[active][0]; body.textContent = STEPS[active][1];
+      bars.forEach(function (b, i) { b.classList.toggle('on', i <= active); });
+      step.classList.remove('swap'); void step.offsetWidth; step.classList.add('swap');
+    }
+  }
+  var loop = function () { render(); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
 })();
 </script>
 </body>
